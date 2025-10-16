@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="./assets/wallpaper-pet.png" />
+  <title>WeePet 🐾</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #ffedd5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background-color: #fb923c;
+      width: 95%;
+      max-width: 1240px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      margin-top: 15px;
+      position: relative;
+    }
+
+    header img {
+      height: 45px;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    /* ---------- MENU MOBILE ---------- */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 25px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      background: #000;
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+
+    .menu-open nav {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 65px;
+      right: 10px;
+      background: #fb923c;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+
+    /* ---------- CONTEÚDO ---------- */
+    main {
+      background-color: #fed7aa;
+      border-radius: 16px;
+      padding: 25px;
+      margin-top: 30px;
+      text-align: center;
+      width: 90%;
+      max-width: 350px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background-color: #fdba74;
+      border: 2px solid #000;
+      border-radius: 12px;
+      padding: 10px 15px;
+      margin: 5px 0;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background-color: #fb923c;
+    }
+
+    .bone-button {
+      background-color: #fbbf24;
+      border: 2px solid #000;
+      border-radius: 999px;
+      padding: 12px 30px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .selected {
+      background-color: #fb923c !important;
+      color: white;
+    }
+
+    /* ---------- MOBILE RESPONSIVO ---------- */
+    @media (max-width: 600px) {
+      header {
+        padding: 10px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      main {
+        width: 95%;
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      button {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="./assets/logo.png" alt="WellPet logo">
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="mainNav">
+      <a href="#" onclick="showPage('porte')">Porte</a>
+      <a href="#" onclick="showPage('idade')">Idade</a>
+      <a href="#" onclick="showPage('exercicios')">Exercícios</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Página Porte -->
+    <section id="page-porte">
+      <h2>Porte do seu Pet</h2>
+      <div id="porte-options">
+        <button onclick="selectPorte('pequeno')">Pequeno (até 10kg)</button>
+        <button onclick="selectPorte('medio')">Médio (10–25kg)</button>
+        <button onclick="selectPorte('grande')">Grande (25–45kg)</button>
+      </div>
+      <button class="bone-button" onclick="goToIdade()">🦴 Confirmar</button>
+    </section>
+
+    <!-- Página Idade -->
+    <section id="page-idade" class="hidden">
+      <h2>Idade do seu Pet</h2>
+      <div id="porte-feedback">
+        <p><b>Selecione o porte:</b></p>
+        <button onclick="selectPorte('pequeno')">Pequeno</button>
+        <button onclick="selectPorte('medio')">Médio</button>
+        <button onclick="selectPorte('grande')">Grande</button>
+      </div>
+      <div id="idade-options" style="margin-top: 15px;"></div>
+      <button class="bone-button" onclick="showPage('exercicios')">🦴 Confirmar</button>
+    </section>
+
+    <!-- Página Exercícios -->
+    <section id="page-exercicios" class="hidden">
+      <h2>Nível de Exercícios</h2>
+      <div>
+        <button onclick="selectNivel('Leve')">Leve</button>
+        <button onclick="selectNivel('Médio')">Médio</button>
+        <button onclick="selectNivel('Alto')">Alto</button>
+      </div>
+      <button class="bone-button" onclick="alertFeedback()">🦴 Confirmar</button>
+    </section>
+  </main>
+
+  <script>
+    let porteSelecionado = "";
+    let idadeSelecionada = "";
+    let nivelSelecionado = "";
+
+    // Alternar menu mobile
+    function toggleMenu() {
+      const header = document.querySelector("header");
+      header.classList.toggle("menu-open");
+    }
+
+    // Mostrar página específica
+    function showPage(page) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(`page-${page}`).classList.remove("hidden");
+      document.querySelector("header").classList.remove("menu-open"); // fecha o menu
+    }
+
+    // Selecionar porte
+    function selectPorte(porte) {
+      porteSelecionado = porte;
+      document.querySelectorAll("#porte-options button, #porte-feedback button").forEach(btn => btn.classList.remove("selected"));
+      document.querySelectorAll(`button[onclick*="${porte}"]`).forEach(btn => btn.classList.add("selected"));
+      gerarIdadeOpcoes();
+    }
+
+    // Gerar opções de idade conforme porte
+    function gerarIdadeOpcoes() {
+      const idadeDiv = document.getElementById("idade-options");
+      if (!porteSelecionado) {
+        idadeDiv.innerHTML = "";
+        return;
+      }
+
+      const intervalos = {
+        pequeno: ["0 – 1 ano", "1 – 7 anos"],
+        medio: ["0 – 1 ano", "1 – 6 anos"],
+        grande: ["0 – 1 ano", "1 – 5 anos"]
+      };
+
+      idadeDiv.innerHTML = "<b>Selecione a idade:</b><br>";
+      intervalos[porteSelecionado].forEach(faixa => {
+        const btn = document.createElement("button");
+        btn.textContent = faixa;
+        btn.onclick = () => selectIdade(faixa);
+        idadeDiv.appendChild(btn);
+      });
+    }
+
+    // Selecionar idade
+    function selectIdade(idade) {
+      idadeSelecionada = idade;
+      document.querySelectorAll("#idade-options button").forEach(btn => btn.classList.remove("selected"));
+      event.target.classList.add("selected");
+    }
+
+    // Ir para idade
+    function goToIdade() {
+      if (!porteSelecionado) {
+        alert("Selecione um porte primeiro!");
+        return;
+      }
+      showPage("idade");
+    }
+
+    // Selecionar nível
+    function selectNivel(nivel) {
+      nivelSelecionado = nivel;
+      document.querySelectorAll("#page-exercicios button").forEach(btn => btn.classList.remove("selected"));
+      event.target.classList.add("selected");
+    }
+
+    // Mostrar resumo
+    function alertFeedback() {
+      alert(`🐾 Porte: ${porteSelecionado}\n📅 Idade: ${idadeSelecionada}\n💪 Exercício: ${nivelSelecionado}`);
+    }
+  </script>
+</body>
+</html>
